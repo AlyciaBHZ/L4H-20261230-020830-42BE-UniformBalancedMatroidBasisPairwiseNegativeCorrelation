@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "uniform bases",
+      "id": "uniform",
+      "lean_fragment": "M.IsBase B ∧ S ⊆ B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "balanced matroids",
+      "id": "balance",
+      "lean_fragment": "∀ N : Matroid α, N.IsMinor M →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "balanced matroids",
+      "id": "contraction",
+      "lean_fragment": "totalBases (N.contract {e, f}) * totalBases N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "this holds",
+      "id": "pair",
+      "lean_fragment": "∀ e ∈ M.E, ∀ f ∈ M.E, e ≠ f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "this holds",
+      "id": "comparison",
+      "lean_fragment": "gardenBases M {e, f} * gardenBases M ∅ ≤ gardenBases M {e} * gardenBases M {f}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a9cdc69c2af4c9f4cd188d29fad2b9f4d32acedf",
+  "reading": {
+    "en": {
+      "contribution": "This relates the contraction counts in the balance condition to the probabilities of including elements in a uniform basis, including loops and parallel elements.",
+      "credit": "The Garden cites Tomás Feder and Milena Mihail. This is the two-element consequence of their negative association theorem. The hypothesis uses the minor counts of Choe and Wagner on independent pairs.",
+      "motivation": "Which property of a matroid guarantees the same comparison for a random basis?",
+      "statement": "Let $B$ be a uniformly random basis of a finite balanced matroid $M$. For distinct ground elements $e,f$, $\\Pr(e,f\\in B)\\le\\Pr(e\\in B)\\Pr(f\\in B)$.",
+      "title": "Pairwise negative correlation in a uniform basis of a balanced matroid"
+    },
+    "zh": {
+      "contribution": "这一项把平衡条件中的收缩计数与均匀选基时的入选概率联系起来，也覆盖环和相互平行的元素。",
+      "credit": "原帖引用 Tomás Feder 和 Milena Mihail 的负相依定理。这里取其中的双元素结论，假设采用 Choe 和 Wagner 的子式计数表述，计数条件只需检验独立的元素对。",
+      "motivation": "拟阵的哪项条件能保证均匀选基时也满足这一比较？",
+      "statement": "从有限平衡拟阵 $M$ 的全部基中等概率地选取 $B$。对任意两个不同的底集元素 $e,f$，有 $\\Pr(e,f\\in B)\\le\\Pr(e\\in B)\\Pr(f\\in B)$。",
+      "title": "平衡拟阵的均匀随机基中两个不同元素的负相关性"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-020830-42BE-UniformBalancedMatroidBasisPairwiseNegativeCorrelation",
+  "review_scope": {
+    "boundary_cases": "A loop or a dependent pair cannot occur jointly. Distinct parallel elements are allowed in the conclusion. A minor with fewer than two elements imposes no test.",
+    "correspondence": {
+      "conclusion": "Let $B$ be a uniformly random basis of a finite balanced matroid $M$. For distinct ground elements $e,f$, $\\Pr(e,f\\in B)\\le\\Pr(e\\in B)\\Pr(f\\in B)$.",
+      "correspondence": "The conclusion multiplies the probability comparison by the square of the positive number of bases. In the balance test, only independent sets are contracted so that extension by the prescribed set recovers bases containing it.",
+      "definitions": "The balance tests count all bases of contractions in each minor. For inclusion probabilities count bases of the original matroid containing the specified set.",
+      "hypotheses": "For a matroid $N$ let $b(N)$ count its bases. Balance requires that in every minor $N$ of $M$, including itself, each independent pair of distinct elements $e,f$ satisfies $b(N/\\{e,f\\})b(N)\\le b(N/\\{e\\})b(N/\\{f\\})$, where the slash denotes contraction. Dependent pairs cannot occur together in a basis.",
+      "reviewer": "site-review-uCvnzOkY4vc9WzK7ln-AVLBhlksDlNeF8aZbuG35bUo",
+      "scope": "The post refers back to pairwise inclusion. This result applies outside graphic matroids but needs balance. Relating the two formulations requires identifying bases of a contraction by an independent set with bases containing that set after removal of the prescribed elements. A dependent pair has zero joint count, so the inclusion comparison still covers it.",
+      "source_statement": "Let $B$ be a uniformly random basis of a finite balanced matroid $M$. For distinct ground elements $e,f$, $\\Pr(e,f\\in B)\\le\\Pr(e\\in B)\\Pr(f\\in B)$."
+    },
+    "dependencies": "Finite matroids, bases and set cardinalities. The minor relation includes equality.",
+    "domains": "Finite ambient types and all matroids on subsets of them, with balance imposed on every minor.",
+    "nonvacuity": "The free matroid on two elements has one basis, as does each of its minors, and satisfies the hypothesis.",
+    "preparer": "site-publication-a9cdc69c2af4c9f4cd188d29fad2b9f4d32acedf",
+    "reviewer": "site-review-uCvnzOkY4vc9WzK7ln-AVLBhlksDlNeF8aZbuG35bUo",
+    "source_sha256": "8d9b6f74e55b820647dea6f383697702a382484cdb58ae6f2061e4235cb0d98e",
+    "target_digest": "cc4825f2eae6c71c68fb8eb83408d2fafd3bf99f3369368ff5e0da14f17af297"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tomás Feder",
+      "Milena Mihail"
+    ],
+    "locator": "Open Problem Garden 1757, discussion, paragraph two, balanced matroid sentence",
+    "path": "README.md",
+    "prior_credit": "The Garden cites Tomás Feder and Milena Mihail. This is the two-element consequence of their negative association theorem. The hypothesis uses the minor counts of Choe and Wagner on independent pairs.",
+    "revision": "a9cdc69c2af4c9f4cd188d29fad2b9f4d32acedf",
+    "sha256": "8d9b6f74e55b820647dea6f383697702a382484cdb58ae6f2061e4235cb0d98e"
+  },
+  "source_digest": "8d9b6f74e55b820647dea6f383697702a382484cdb58ae6f2061e4235cb0d98e",
+  "sources": {
+    "README.md": {
+      "sha256": "8d9b6f74e55b820647dea6f383697702a382484cdb58ae6f2061e4235cb0d98e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Matroid.Minor.Order\nimport Mathlib.Data.Set.Card\n\nnoncomputable def gardenBases {α : Type} (M : Matroid α) (S : Set α) : ℕ :=\n  {B : Set α | M.IsBase B ∧ S ⊆ B}.ncard\n\nnoncomputable def totalBases {α : Type} (N : Matroid α) : ℕ :=\n  {B : Set α | N.IsBase B}.ncard\n\ndef gardenBalanced {α : Type} (M : Matroid α) : Prop :=\n  ∀ N : Matroid α, N.IsMinor M →\n    ∀ e ∈ N.E, ∀ f ∈ N.E, e ≠ f → N.Indep {e, f} →\n      totalBases (N.contract {e, f}) * totalBases N ≤\n        totalBases (N.contract {e}) * totalBases (N.contract {f})\n\ndef wishpool_target_prop : Prop :=\n  ∀ (α : Type) [Fintype α] (M : Matroid α), gardenBalanced M →\n    ∀ e ∈ M.E, ∀ f ∈ M.E, e ≠ f →\n      gardenBases M {e, f} * gardenBases M ∅ ≤ gardenBases M {e} * gardenBases M {f}\n",
+    "state": "preparing",
+    "target_digest": "cc4825f2eae6c71c68fb8eb83408d2fafd3bf99f3369368ff5e0da14f17af297"
+  },
+  "target_id": "proposition"
+}

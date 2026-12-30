@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A rank-zero matroid has a single empty basis and all inclusion events for elements have probability zero.",
+      "clause": "uniform",
+      "conclusion": "The empty required set gives all bases and thus the uniform normalization count.",
+      "definitions": "The counted subsets are exactly those satisfying the basis predicate and containing the required elements.",
+      "dependencies": "Finiteness follows from the ambient type and ordinary matroid existence supplies a basis.",
+      "hypotheses": "The matroid lies on a finite ambient type and its ground set may be a proper subset.",
+      "nonvacuity": "The free matroid on two elements gives a measure with one outcome and two eligible elements.",
+      "quantifiers": "Each basis of the given finite matroid, including the rank-zero case, is a sampling outcome.",
+      "scope_and_credit": "Pemantle and Feder and Mihail concern uniform bases, the same measure as in the Garden sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dependent pairs have zero joint inclusion, so omitting them from the test does not lose the conclusion.",
+      "clause": "balance",
+      "conclusion": "The original matroid itself passes the required negative comparison for independent pairs.",
+      "definitions": "The condition compares products of total base counts in contractions and in the current minor.",
+      "dependencies": "The minor relation is reflexive and counting bases in contractions by independent sets gives the inclusion counts.",
+      "hypotheses": "Both labels are in the ground set and the pair is independent for the contraction test.",
+      "nonvacuity": "The two-element free matroid and all its minors give only equality cases and meet the hypothesis.",
+      "quantifiers": "Every minor is tested, including the identity minor, and each eligible independent pair is quantified within it.",
+      "scope_and_credit": "The count form follows the balance definition in Choe and Wagner, page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a two-element free matroid contracting both elements leaves the empty basis as the sole outcome.",
+      "clause": "contraction",
+      "conclusion": "The three contracted total counts are the pair count and the two singleton counts of that minor.",
+      "definitions": "Contracting an independent set removes that set from bases containing it, and adjoining it reverses the operation.",
+      "dependencies": "The correspondence depends on the matroid contraction basis rule for independent sets.",
+      "hypotheses": "The independent-pair premise ensures that the pair and each singleton are independent.",
+      "nonvacuity": "With a parallel pair the joint event is empty, so the conclusion still covers a real dependent case.",
+      "quantifiers": "The required contractions are by the two singleton sets and by their two-element union, in each minor.",
+      "scope_and_credit": "Choe and Wagner state the same contraction convention and use it for the negative correlation comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Membership of a single edge or element twice is outside the stated pairwise assertion.",
+      "clause": "pair",
+      "conclusion": "The pair in the joint count is exactly the pair used for the individual counts.",
+      "definitions": "Each singleton counts outcomes containing that element; the pair counts outcomes containing both.",
+      "dependencies": "The same set membership tests apply to all the sampled edge sets or bases.",
+      "hypotheses": "The elements lie in the edge set or matroid ground set as applicable and the two labels differ.",
+      "nonvacuity": "The triangle has adjacent distinct edges, and the reviewed matroid tests also admit parallel ground elements.",
+      "quantifiers": "The pair ranges over any two different eligible elements after the finite structure is fixed.",
+      "scope_and_credit": "This is the pairwise assertion cited in the associated paragraph of the Garden discussion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An element present in every outcome gives equality with its second marginal on both sides.",
+      "clause": "comparison",
+      "conclusion": "Multiplying the joint and marginal comparison by the square of the total gives precisely the Lean formula.",
+      "definitions": "The probability factors are obtained by dividing the corresponding counts by the total number of outcomes.",
+      "dependencies": "The mathematical conversion uses positive total count and does not require positive joint count.",
+      "hypotheses": "There is at least one spanning tree in the connected finite graph and at least one basis in any finite matroid.",
+      "nonvacuity": "For the free matroid on two elements the unique basis contains both and both count products are one.",
+      "quantifiers": "For each eligible pair the comparison is imposed after the graph or matroid and both elements are fixed.",
+      "scope_and_credit": "The finite count form is the stated pairwise consequence of the cited association results.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0c6b3a1a0844529bd223287205dcf2762802c0c59bfbab73de86dff01ca0c64e",
+  "repository": "lean4human/L4H-20261230-020830-42BE-UniformBalancedMatroidBasisPairwiseNegativeCorrelation",
+  "reviewer_operation": "site-review-uCvnzOkY4vc9WzK7ln-AVLBhlksDlNeF8aZbuG35bUo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The published definition tests negative correlation in every minor. For an independent set, adding that set bijects bases of the contraction with original bases containing it. The identity minor gives the submitted inequality. A dependent pair has zero joint count. The pinned text, decoded bilingual statement and Lean use the same hypothesis and conclusion. Each assigned clause was compared with the cited source.",
+  "source_digest": "8d9b6f74e55b820647dea6f383697702a382484cdb58ae6f2061e4235cb0d98e",
+  "target_id": "proposition"
+}
