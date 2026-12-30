@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "cc4825f2eae6c71c68fb8eb83408d2fafd3bf99f3369368ff5e0da14f17af297",
-      "source": {
-        "revision": "a9cdc69c2af4c9f4cd188d29fad2b9f4d32acedf",
-        "path": "README.md",
-        "sha256": "8d9b6f74e55b820647dea6f383697702a382484cdb58ae6f2061e4235cb0d98e",
-        "authors": [
-          "Tomás Feder",
-          "Milena Mihail"
-        ],
-        "locator": "Open Problem Garden 1757, discussion, paragraph two, balanced matroid sentence",
-        "prior_credit": "The Garden cites Tomás Feder and Milena Mihail. This is the two-element consequence of their negative association theorem. The hypothesis uses the minor counts of Choe and Wagner on independent pairs."
-      },
       "reading": {
         "en": {
           "statement": "Let $B$ be a uniformly random basis of a finite balanced matroid $M$. For distinct ground elements $e,f$, $\\Pr(e,f\\in B)\\le\\Pr(e\\in B)\\Pr(f\\in B)$.",
@@ -36,7 +23,44 @@
           "title": "平衡拟阵的均匀随机基中两个不同元素的负相关性",
           "value": "这一项把平衡条件中的收缩计数与均匀选基时的入选概率联系起来，也覆盖环和相互平行的元素。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A loop or a dependent pair cannot occur jointly. Distinct parallel elements are allowed in the conclusion. A minor with fewer than two elements imposes no test.",
+        "correspondence": {
+          "conclusion": "Let $B$ be a uniformly random basis of a finite balanced matroid $M$. For distinct ground elements $e,f$, $\\Pr(e,f\\in B)\\le\\Pr(e\\in B)\\Pr(f\\in B)$.",
+          "correspondence": "The conclusion multiplies the probability comparison by the square of the positive number of bases. In the balance test, only independent sets are contracted so that extension by the prescribed set recovers bases containing it.",
+          "definitions": "The balance tests count all bases of contractions in each minor. For inclusion probabilities count bases of the original matroid containing the specified set.",
+          "hypotheses": "For a matroid $N$ let $b(N)$ count its bases. Balance requires that in every minor $N$ of $M$, including itself, each independent pair of distinct elements $e,f$ satisfies $b(N/\\{e,f\\})b(N)\\le b(N/\\{e\\})b(N/\\{f\\})$, where the slash denotes contraction. Dependent pairs cannot occur together in a basis.",
+          "reviewer": "site-review-uCvnzOkY4vc9WzK7ln-AVLBhlksDlNeF8aZbuG35bUo",
+          "scope": "The post refers back to pairwise inclusion. This result applies outside graphic matroids but needs balance. Relating the two formulations requires identifying bases of a contraction by an independent set with bases containing that set after removal of the prescribed elements. A dependent pair has zero joint count, so the inclusion comparison still covers it.",
+          "source_statement": "Let $B$ be a uniformly random basis of a finite balanced matroid $M$. For distinct ground elements $e,f$, $\\Pr(e,f\\in B)\\le\\Pr(e\\in B)\\Pr(f\\in B)$."
+        },
+        "dependencies": "Finite matroids, bases and set cardinalities. The minor relation includes equality.",
+        "domains": "Finite ambient types and all matroids on subsets of them, with balance imposed on every minor.",
+        "evidence": {
+          "audit_sha256": "e0a7e9106679c8ee412810fd6fadb265ff18e67942ca8bd989d32ed5885bac6f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0c6b3a1a0844529bd223287205dcf2762802c0c59bfbab73de86dff01ca0c64e"
+        },
+        "nonvacuity": "The free matroid on two elements has one basis, as does each of its minors, and satisfies the hypothesis.",
+        "preparer": "site-publication-a9cdc69c2af4c9f4cd188d29fad2b9f4d32acedf",
+        "reviewer": "site-review-uCvnzOkY4vc9WzK7ln-AVLBhlksDlNeF8aZbuG35bUo",
+        "source_sha256": "8d9b6f74e55b820647dea6f383697702a382484cdb58ae6f2061e4235cb0d98e",
+        "target_digest": "cc4825f2eae6c71c68fb8eb83408d2fafd3bf99f3369368ff5e0da14f17af297"
+      },
+      "source": {
+        "authors": [
+          "Tomás Feder",
+          "Milena Mihail"
+        ],
+        "locator": "Open Problem Garden 1757, discussion, paragraph two, balanced matroid sentence",
+        "path": "README.md",
+        "prior_credit": "The Garden cites Tomás Feder and Milena Mihail. This is the two-element consequence of their negative association theorem. The hypothesis uses the minor counts of Choe and Wagner on independent pairs.",
+        "revision": "a9cdc69c2af4c9f4cd188d29fad2b9f4d32acedf",
+        "sha256": "8d9b6f74e55b820647dea6f383697702a382484cdb58ae6f2061e4235cb0d98e"
+      },
+      "state": "ready",
+      "target_digest": "cc4825f2eae6c71c68fb8eb83408d2fafd3bf99f3369368ff5e0da14f17af297"
     }
   }
 }
